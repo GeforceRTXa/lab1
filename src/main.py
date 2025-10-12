@@ -1,20 +1,25 @@
-from src.power import power_function
-from src.constants import SAMPLE_CONSTANT
+from src.calculator import Calculator
 
 
 def main() -> None:
     """
-    Обязательнная составляющая программ, которые сдаются. Является точкой входа в приложение
+    Является точкой входа в приложение.
+    Через бесконечный цикл принимает выражение и выводит результат вычислений.
     :return: Данная функция ничего не возвращает
     """
 
-    target, degree = map(int, input("Введите два числа разделенные пробелом: ").split(" "))
+    while True:
+        try:
+            expression = input('Введите ваше выражение (Для выхода напишите "x" в любом регистре): ')
+            if expression.lower() == 'x':
+                break
+            calculator = Calculator(expression)
+            calculator.tokenize()
+            calculator.evaluate()
+            print(calculator.value)
+        except Exception as e:
+            print(e)
 
-    result = power_function(target=target, power=degree)
-
-    print(result)
-
-    print(SAMPLE_CONSTANT)
 
 if __name__ == "__main__":
     main()
